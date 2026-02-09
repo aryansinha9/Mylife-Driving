@@ -69,7 +69,7 @@ function FeaturedFAQItem({ question, answer }: { question: string, answer: strin
     return (
         <div className="bg-gray-50 rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
             <button
-                fullWidth
+
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full flex items-center justify-between p-6 text-left group-hover:bg-gray-100 transition-colors"
             >

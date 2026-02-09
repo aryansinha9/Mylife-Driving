@@ -163,7 +163,7 @@ function FAQItem({ question, answer }: { question: string, answer: string }) {
     return (
         <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
             <button
-                fullWidth
+
                 onClick={() => setIsOpen(!isOpen)}
                 className="w-full flex items-center justify-between p-6 text-left"
             >
