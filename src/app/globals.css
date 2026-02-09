@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Fonts */
+  --font-heading: var(--font-raleway);
+  --font-body: var(--font-roboto);
+
+  /* Color System - Clarity First */
+  /* Primary */
+  --color-brand-black: #1A1A1A;
+  /* Soft charcoal */
+  --color-brand-yellow: #F0AB29;
+  /* Confident Action */
+
+  /* Traffic Light System */
+  --color-status-red: #D32F2F;
+  /* Errors */
+  --color-status-amber: #FFA000;
+  /* In progress */
+  --color-status-green: #388E3C;
+  /* Success */
+
+  /* Neutrals */
+  --color-surface-white: #FFFFFF;
+  --color-surface-light: #FAFAFA;
+  --color-surface-zinc: #F4F4F5;
+
+  /* Animations */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Default Styles */
+body {
+  font-family: var(--font-body);
+  color: var(--color-brand-black);
+  background: var(--color-surface-white);
+  line-height: 1.6;
+  /* Slightly increased */
+  padding-right: 0 !important;
+  /* Prevent layout shift on minimal scrollbars */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  /* Modern tight spacing */
+}
+
+/* Animation Utilities */
+@layer utilities {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s var(--ease-soft) forwards;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
